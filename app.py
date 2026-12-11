@@ -33,11 +33,15 @@ def load_model():
 tokenizer, model = load_model()
 
 st.title(
-    "Fantasy Football Recommendation Assistant"
+    "🏈 Fantasy Football Recommendation Assistant"
 )
 
-st.write(
-    "Enter player statistics and receive a fantasy football recommendation."
+st.markdown(
+    """
+This application uses a LoRA-adapted TinyLlama model trained on historical NFL data.
+
+Enter player statistics below to generate a fantasy football recommendation.
+"""
 )
 
 passing_yards = st.number_input(
@@ -103,8 +107,20 @@ Provide a fantasy football recommendation.
         skip_special_tokens=True
     )
 
-    st.text_area(
-        "Recommendation",
-        recommendation,
-        height=200
+    if "### Response" in recommendation:
+        recommendation = recommendation.split(
+            "### Response"
+        )[-1].strip()
+
+    if "### Instruction" in recommendation:
+        recommendation = recommendation.split(
+            "### Instruction"
+        )[0].strip()
+
+    st.subheader(
+        "Recommendation"
+    )
+
+    st.success(
+        recommendation
     )
