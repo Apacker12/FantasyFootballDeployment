@@ -1,0 +1,110 @@
+import streamlit as st
+import torch
+
+from transformers import (
+    AutoTokenizer,
+    AutoModelForCausalLM,
+)
+
+from peft import PeftModel
+
+
+@st.cache_resource
+def load_model():
+
+    model_name = "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+
+    tokenizer = AutoTokenizer.from_pretrained(
+        model_name
+    )
+
+    base_model = AutoModelForCausalLM.from_pretrained(
+        model_name
+    )
+
+    model = PeftModel.from_pretrained(
+        base_model,
+        "./fantasy_lora_model"
+    )
+
+    return tokenizer, model
+
+
+tokenizer, model = load_model()
+
+st.title(
+    "Fantasy Football Recommendation Assistant"
+)
+
+st.write(
+    "Enter player statistics and receive a fantasy football recommendation."
+)
+
+passing_yards = st.number_input(
+    "Passing Yards",
+    value=0.0
+)
+
+rushing_yards = st.number_input(
+    "Rushing Yards",
+    value=0.0
+)
+
+receiving_yards = st.number_input(
+    "Receiving Yards",
+    value=0.0
+)
+
+passing_tds = st.number_input(
+    "Passing Touchdowns",
+    value=0
+)
+
+rushing_tds = st.number_input(
+    "Rushing Touchdowns",
+    value=0
+)
+
+if st.button(
+    "Generate Recommendation"
+):
+
+    prompt = f"""
+### Instruction
+
+Passing Yards: {passing_yards}
+
+Rushing Yards: {rushing_yards}
+
+Receiving Yards: {receiving_yards}
+
+Passing Touchdowns: {passing_tds}
+
+Rushing Touchdowns: {rushing_tds}
+
+Provide a fantasy football recommendation.
+
+### Response
+
+"""
+
+    inputs = tokenizer(
+        prompt,
+        return_tensors="pt"
+    )
+
+    outputs = model.generate(
+        **inputs,
+        max_new_tokens=20
+    )
+
+    recommendation = tokenizer.decode(
+        outputs[0],
+        skip_special_tokens=True
+    )
+
+    st.text_area(
+        "Recommendation",
+        recommendation,
+        height=200
+    )
