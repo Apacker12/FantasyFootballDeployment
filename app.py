@@ -27,10 +27,14 @@ def load_model():
         "./fantasy_lora_model"
     )
 
+    # inference mode
+    model.eval()
+
     return tokenizer, model
 
 
 tokenizer, model = load_model()
+
 
 st.title(
     "🏈 Fantasy Football Recommendation Assistant"
@@ -97,10 +101,18 @@ Provide a fantasy football recommendation.
         return_tensors="pt"
     )
 
-    outputs = model.generate(
-        **inputs,
-        max_new_tokens=45
-    )
+    with st.spinner(
+        "Generating recommendation..."
+    ):
+
+        with torch.no_grad():
+
+            outputs = model.generate(
+                **inputs,
+                max_new_tokens=45,
+                do_sample=False,
+                pad_token_id=tokenizer.eos_token_id
+            )
 
     recommendation = tokenizer.decode(
         outputs[0],
@@ -117,10 +129,39 @@ Provide a fantasy football recommendation.
             "### Instruction"
         )[0].strip()
 
+    recommendation = recommendation.strip()
+
     st.subheader(
         "Recommendation"
     )
 
-    st.success(
-        recommendation
-    )
+    # Color-coded recommendation box
+    if "Tier 1 Start" in recommendation:
+
+        st.success(
+            f"🏆 {recommendation}"
+        )
+
+    elif "Tier 2 Start" in recommendation:
+
+        st.info(
+            f"✅ {recommendation}"
+        )
+
+    elif "Flex Option" in recommendation:
+
+        st.warning(
+            f"⚠️ {recommendation}"
+        )
+
+    elif "Sit" in recommendation:
+
+        st.error(
+            f"🚫 {recommendation}"
+        )
+
+    else:
+
+        st.info(
+            f"⚪ {recommendation}"
+        )
