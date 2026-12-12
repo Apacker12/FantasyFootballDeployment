@@ -52,6 +52,7 @@ Enter player statistics below to generate a fantasy football recommendation.
 
 st.divider()
 
+
 # --------------------------------------------------
 # USER INPUTS
 # --------------------------------------------------
@@ -80,6 +81,7 @@ rushing_tds = st.number_input(
     "Rushing Touchdowns",
     value=0
 )
+
 
 # --------------------------------------------------
 # GENERATE
@@ -127,7 +129,8 @@ Provide a fantasy football recommendation.
         skip_special_tokens=True
     )
 
-    # remove prompt text from response
+    # Remove prompt text from output
+
     if "### Response" in recommendation:
         recommendation = recommendation.split(
             "### Response"
@@ -140,34 +143,34 @@ Provide a fantasy football recommendation.
 
     recommendation = recommendation.strip()
 
-st.subheader("Recommendation")
+    st.subheader("Recommendation")
 
-if "Tier 1 Start" in recommendation:
+    if "Tier 1 Start" in recommendation:
 
-    st.success(
-        f"🏆 {recommendation}"
-    )
+        st.success(
+            f"🏆 {recommendation}"
+        )
 
-elif "Tier 2 Start" in recommendation:
+    elif "Tier 2 Start" in recommendation:
 
-    st.info(
-        f"✅ {recommendation}"
-    )
+        st.info(
+            f"✅ {recommendation}"
+        )
 
-elif "Flex Option" in recommendation:
+    elif "Flex Option" in recommendation:
 
-    st.warning(
-        f"⚠️ {recommendation}"
-    )
+        st.warning(
+            f"⚠️ {recommendation}"
+        )
 
-elif "Sit" in recommendation:
+    elif "Sit" in recommendation:
 
-    st.error(
-        f"🚫 {recommendation}"
-    )
+        st.error(
+            f"🚫 {recommendation}"
+        )
 
-else:
+    else:
 
-    st.info(
-        f"⚪ {recommendation}"
-    )
+        st.info(
+            f"⚪ {recommendation}"
+        )
