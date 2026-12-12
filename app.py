@@ -32,15 +32,7 @@ def load_model():
 tokenizer, model = load_model()
 
 
-# --------------------------------------------------
-# PAGE HEADER
-# --------------------------------------------------
-
 st.title("🏈 Fantasy Football Recommendation Assistant")
-
-st.caption(
-    "LoRA-adapted TinyLlama | Accuracy: 90% | Weighted F1: 0.91"
-)
 
 st.markdown(
     """
@@ -49,13 +41,6 @@ This application uses a LoRA-adapted TinyLlama model trained on historical NFL d
 Enter player statistics below to generate a fantasy football recommendation.
 """
 )
-
-st.divider()
-
-
-# --------------------------------------------------
-# USER INPUTS
-# --------------------------------------------------
 
 passing_yards = st.number_input(
     "Passing Yards",
@@ -81,11 +66,6 @@ rushing_tds = st.number_input(
     "Rushing Touchdowns",
     value=0
 )
-
-
-# --------------------------------------------------
-# GENERATE
-# --------------------------------------------------
 
 if st.button("Generate Recommendation"):
 
@@ -129,8 +109,6 @@ Provide a fantasy football recommendation.
         skip_special_tokens=True
     )
 
-    # Remove prompt text from output
-
     if "### Response" in recommendation:
         recommendation = recommendation.split(
             "### Response"
@@ -145,32 +123,6 @@ Provide a fantasy football recommendation.
 
     st.subheader("Recommendation")
 
-    if "Tier 1 Start" in recommendation:
-
-        st.success(
-            f"🏆 {recommendation}"
-        )
-
-    elif "Tier 2 Start" in recommendation:
-
-        st.info(
-            f"✅ {recommendation}"
-        )
-
-    elif "Flex Option" in recommendation:
-
-        st.warning(
-            f"⚠️ {recommendation}"
-        )
-
-    elif "Sit" in recommendation:
-
-        st.error(
-            f"🚫 {recommendation}"
-        )
-
-    else:
-
-        st.info(
-            f"⚪ {recommendation}"
-        )
+    st.success(
+        recommendation
+    )
