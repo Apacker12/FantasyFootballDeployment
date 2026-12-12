@@ -128,32 +128,51 @@ Provide a fantasy football recommendation.
 
     st.subheader("Recommendation")
 
-    if "Tier 1 Start" in clean_output:
+    tier = None
+
+    if "Tier 1 Start" in recommendation:
+        tier = "Tier 1 Start"
 
         st.success(
-            f"🏆 {clean_output}"
+            "🏆 Tier 1 Start"
         )
 
-    elif "Tier 2 Start" in clean_output:
+    elif "Tier 2 Start" in recommendation:
+        tier = "Tier 2 Start"
 
         st.info(
-            f"✅ {clean_output}"
+            "✅ Tier 2 Start"
         )
 
-    elif "Flex Option" in clean_output:
+    elif "Flex Option" in recommendation:
+        tier = "Flex Option"
 
         st.warning(
-            f"⚠️ {clean_output}"
+            "⚠️ Flex Option"
         )
 
-    elif "Sit" in clean_output:
+    elif "Sit" in recommendation:
+        tier = "Sit"
 
         st.error(
-            f"🚫 {clean_output}"
+            "🚫 Sit"
         )
 
     else:
 
         st.info(
-            f"⚪ {clean_output}"
+            "⚪ Recommendation Generated"
         )
+
+    # remove tier line from explanation
+    explanation = recommendation
+
+    if tier:
+        explanation = explanation.replace(
+            tier,
+            ""
+        ).strip()
+
+    st.markdown(
+        explanation
+    )
