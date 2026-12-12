@@ -117,7 +117,7 @@ Provide a fantasy football recommendation.
 
         outputs = model.generate(
             **inputs,
-            max_new_tokens=60,
+            max_new_tokens=50,
             do_sample=False,
             pad_token_id=tokenizer.eos_token_id
         )
@@ -140,34 +140,34 @@ Provide a fantasy football recommendation.
 
     recommendation = recommendation.strip()
 
-    st.subheader("Recommendation")
+st.subheader("Recommendation")
 
-    if "Tier 1 Start" in recommendation:
+if "Tier 1 Start" in recommendation:
 
-        st.success(
-            recommendation
-        )
+    st.success(
+        f"🏆 {recommendation}"
+    )
 
-    elif "Tier 2 Start" in recommendation:
+elif "Tier 2 Start" in recommendation:
 
-        st.info(
-            recommendation
-        )
+    st.info(
+        f"✅ {recommendation}"
+    )
 
-    elif "Flex Option" in recommendation:
+elif "Flex Option" in recommendation:
 
-        st.warning(
-            recommendation
-        )
+    st.warning(
+        f"⚠️ {recommendation}"
+    )
 
-    elif "Sit" in recommendation:
+elif "Sit" in recommendation:
 
-        st.error(
-            recommendation
-        )
+    st.error(
+        f"🚫 {recommendation}"
+    )
 
-    else:
+else:
 
-        st.info(
-            recommendation
-        )
+    st.info(
+        f"⚪ {recommendation}"
+    )
