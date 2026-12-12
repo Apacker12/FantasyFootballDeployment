@@ -32,9 +32,11 @@ def load_model():
 tokenizer, model = load_model()
 
 
-st.title(
-    "🏈 Fantasy Football Recommendation Assistant"
-)
+# --------------------------------------------------
+# PAGE HEADER
+# --------------------------------------------------
+
+st.title("🏈 Fantasy Football Recommendation Assistant")
 
 st.caption(
     "LoRA-adapted TinyLlama | Accuracy: 90% | Weighted F1: 0.91"
@@ -47,6 +49,12 @@ This application uses a LoRA-adapted TinyLlama model trained on historical NFL d
 Enter player statistics below to generate a fantasy football recommendation.
 """
 )
+
+st.divider()
+
+# --------------------------------------------------
+# USER INPUTS
+# --------------------------------------------------
 
 passing_yards = st.number_input(
     "Passing Yards",
@@ -73,6 +81,9 @@ rushing_tds = st.number_input(
     value=0
 )
 
+# --------------------------------------------------
+# GENERATE
+# --------------------------------------------------
 
 if st.button("Generate Recommendation"):
 
@@ -100,11 +111,13 @@ Provide a fantasy football recommendation.
         return_tensors="pt"
     )
 
-    with st.spinner("Generating recommendation..."):
+    with st.spinner(
+        "Generating recommendation..."
+    ):
 
         outputs = model.generate(
             **inputs,
-            max_new_tokens=25,
+            max_new_tokens=60,
             do_sample=False,
             pad_token_id=tokenizer.eos_token_id
         )
@@ -114,6 +127,7 @@ Provide a fantasy football recommendation.
         skip_special_tokens=True
     )
 
+    # remove prompt text from response
     if "### Response" in recommendation:
         recommendation = recommendation.split(
             "### Response"
@@ -124,55 +138,36 @@ Provide a fantasy football recommendation.
             "### Instruction"
         )[0].strip()
 
-    clean_output = recommendation.strip()
+    recommendation = recommendation.strip()
 
     st.subheader("Recommendation")
 
-    tier = None
-
     if "Tier 1 Start" in recommendation:
-        tier = "Tier 1 Start"
 
         st.success(
-            "🏆 Tier 1 Start"
+            recommendation
         )
 
     elif "Tier 2 Start" in recommendation:
-        tier = "Tier 2 Start"
 
         st.info(
-            "✅ Tier 2 Start"
+            recommendation
         )
 
     elif "Flex Option" in recommendation:
-        tier = "Flex Option"
 
         st.warning(
-            "⚠️ Flex Option"
+            recommendation
         )
 
     elif "Sit" in recommendation:
-        tier = "Sit"
 
         st.error(
-            "🚫 Sit"
+            recommendation
         )
 
     else:
 
         st.info(
-            "⚪ Recommendation Generated"
+            recommendation
         )
-
-    # remove tier line from explanation
-    explanation = recommendation
-
-    if tier:
-        explanation = explanation.replace(
-            tier,
-            ""
-        ).strip()
-
-    st.markdown(
-        explanation
-    )
