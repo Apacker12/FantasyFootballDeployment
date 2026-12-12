@@ -101,7 +101,7 @@ Provide a fantasy football recommendation.
         **inputs,
         max_new_tokens=20
     )
-
+    
     recommendation = tokenizer.decode(
         outputs[0],
         skip_special_tokens=True
@@ -116,11 +116,37 @@ Provide a fantasy football recommendation.
         recommendation = recommendation.split(
             "### Instruction"
         )[0].strip()
+    
+    clean_output = recommendation.strip()
 
-    st.subheader(
-        "Recommendation"
-    )
+    st.subheader("Recommendation")
 
-    st.success(
-        recommendation
-    )
+    if "Tier 1 Start" in clean_output:
+
+        st.success(
+            f"🏆 {clean_output}"
+        )
+
+    elif "Tier 2 Start" in clean_output:
+
+        st.info(
+            f"✅ {clean_output}"
+        )
+
+    elif "Flex Option" in clean_output:
+
+        st.warning(
+            f"⚠️ {clean_output}"
+        )
+
+    elif "Sit" in clean_output:
+
+        st.error(
+            f"🚫 {clean_output}"
+        )
+
+    else:
+
+        st.info(
+            f"⚪ {clean_output}"
+        )
