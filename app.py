@@ -99,7 +99,7 @@ Provide a fantasy football recommendation.
 
     outputs = model.generate(
         **inputs,
-        max_new_tokens=20
+        max_new_tokens=45
     )
 
     recommendation = tokenizer.decode(
