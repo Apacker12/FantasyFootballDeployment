@@ -1,4 +1,5 @@
 import streamlit as st
+import torch
 
 from transformers import (
     AutoTokenizer,
@@ -31,8 +32,9 @@ def load_model():
 
 tokenizer, model = load_model()
 
-
-st.title("🏈 Fantasy Football Recommendation Assistant")
+st.title(
+    "🏈 Fantasy Football Recommendation Assistant"
+)
 
 st.markdown(
     """
@@ -67,7 +69,9 @@ rushing_tds = st.number_input(
     value=0
 )
 
-if st.button("Generate Recommendation"):
+if st.button(
+    "Generate Recommendation"
+):
 
     prompt = f"""
 ### Instruction
@@ -93,16 +97,10 @@ Provide a fantasy football recommendation.
         return_tensors="pt"
     )
 
-    with st.spinner(
-        "Generating recommendation..."
-    ):
-
-        outputs = model.generate(
-            **inputs,
-            max_new_tokens=50,
-            do_sample=False,
-            pad_token_id=tokenizer.eos_token_id
-        )
+    outputs = model.generate(
+        **inputs,
+        max_new_tokens=20
+    )
 
     recommendation = tokenizer.decode(
         outputs[0],
@@ -119,9 +117,9 @@ Provide a fantasy football recommendation.
             "### Instruction"
         )[0].strip()
 
-    recommendation = recommendation.strip()
-
-    st.subheader("Recommendation")
+    st.subheader(
+        "Recommendation"
+    )
 
     st.success(
         recommendation
