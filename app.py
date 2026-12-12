@@ -27,7 +27,6 @@ def load_model():
         "./fantasy_lora_model"
     )
 
-    # inference mode
     model.eval()
 
     return tokenizer, model
@@ -72,6 +71,7 @@ rushing_tds = st.number_input(
     "Rushing Touchdowns",
     value=0
 )
+
 
 if st.button(
     "Generate Recommendation"
@@ -119,59 +119,60 @@ Provide a fantasy football recommendation.
         skip_special_tokens=True
     )
 
-if "### Response" in recommendation:
-    recommendation = recommendation.split(
-        "### Response"
-    )[-1].strip()
+    # Remove prompt text
+    if "### Response" in recommendation:
+        recommendation = recommendation.split(
+            "### Response"
+        )[-1].strip()
 
-if "### Instruction" in recommendation:
-    recommendation = recommendation.split(
-        "### Instruction"
-    )[0].strip()
+    if "### Instruction" in recommendation:
+        recommendation = recommendation.split(
+            "### Instruction"
+        )[0].strip()
 
-recommendation = recommendation.strip()
+    recommendation = recommendation.strip()
 
-# Remove hallucinated extra text
-if ": Primal Signal" in recommendation:
-    recommendation = recommendation.split(
-        ": Primal Signal"
-    )[0].strip()
+    # Remove hallucinated extra text
+    if ": Primal Signal" in recommendation:
+        recommendation = recommendation.split(
+            ": Primal Signal"
+        )[0].strip()
 
-if "Primal Signal" in recommendation:
-    recommendation = recommendation.split(
-        "Primal Signal"
-    )[0].strip()
+    if "Primal Signal" in recommendation:
+        recommendation = recommendation.split(
+            "Primal Signal"
+        )[0].strip()
 
-st.subheader(
-    "Recommendation"
-)
-
-if "Tier 1 Start" in recommendation:
-
-    st.success(
-        f"🏆 {recommendation}"
+    st.subheader(
+        "Recommendation"
     )
 
-elif "Tier 2 Start" in recommendation:
+    if "Tier 1 Start" in recommendation:
 
-    st.info(
-        f"✅ {recommendation}"
-    )
+        st.success(
+            f"🏆 {recommendation}"
+        )
 
-elif "Flex Option" in recommendation:
+    elif "Tier 2 Start" in recommendation:
 
-    st.warning(
-        f"⚠️ {recommendation}"
-    )
+        st.info(
+            f"✅ {recommendation}"
+        )
 
-elif "Sit" in recommendation:
+    elif "Flex Option" in recommendation:
 
-    st.error(
-        f"🚫 {recommendation}"
-    )
+        st.warning(
+            f"⚠️ {recommendation}"
+        )
 
-else:
+    elif "Sit" in recommendation:
 
-    st.info(
-        f"⚪ {recommendation}"
-    )
+        st.error(
+            f"🚫 {recommendation}"
+        )
+
+    else:
+
+        st.info(
+            f"⚪ {recommendation}"
+        )
