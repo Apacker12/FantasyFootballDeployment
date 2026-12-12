@@ -119,49 +119,59 @@ Provide a fantasy football recommendation.
         skip_special_tokens=True
     )
 
-    if "### Response" in recommendation:
-        recommendation = recommendation.split(
-            "### Response"
-        )[-1].strip()
+if "### Response" in recommendation:
+    recommendation = recommendation.split(
+        "### Response"
+    )[-1].strip()
 
-    if "### Instruction" in recommendation:
-        recommendation = recommendation.split(
-            "### Instruction"
-        )[0].strip()
+if "### Instruction" in recommendation:
+    recommendation = recommendation.split(
+        "### Instruction"
+    )[0].strip()
 
-    recommendation = recommendation.strip()
+recommendation = recommendation.strip()
 
-    st.subheader(
-        "Recommendation"
+# Remove hallucinated extra text
+if ": Primal Signal" in recommendation:
+    recommendation = recommendation.split(
+        ": Primal Signal"
+    )[0].strip()
+
+if "Primal Signal" in recommendation:
+    recommendation = recommendation.split(
+        "Primal Signal"
+    )[0].strip()
+
+st.subheader(
+    "Recommendation"
+)
+
+if "Tier 1 Start" in recommendation:
+
+    st.success(
+        f"🏆 {recommendation}"
     )
 
-    # Color-coded recommendation box
-    if "Tier 1 Start" in recommendation:
+elif "Tier 2 Start" in recommendation:
 
-        st.success(
-            f"🏆 {recommendation}"
-        )
+    st.info(
+        f"✅ {recommendation}"
+    )
 
-    elif "Tier 2 Start" in recommendation:
+elif "Flex Option" in recommendation:
 
-        st.info(
-            f"✅ {recommendation}"
-        )
+    st.warning(
+        f"⚠️ {recommendation}"
+    )
 
-    elif "Flex Option" in recommendation:
+elif "Sit" in recommendation:
 
-        st.warning(
-            f"⚠️ {recommendation}"
-        )
+    st.error(
+        f"🚫 {recommendation}"
+    )
 
-    elif "Sit" in recommendation:
+else:
 
-        st.error(
-            f"🚫 {recommendation}"
-        )
-
-    else:
-
-        st.info(
-            f"⚪ {recommendation}"
-        )
+    st.info(
+        f"⚪ {recommendation}"
+    )
